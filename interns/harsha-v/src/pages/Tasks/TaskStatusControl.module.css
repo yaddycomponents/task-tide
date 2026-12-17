@@ -1,0 +1,29 @@
+.arrowTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mantine-color-dimmed);
+  cursor: pointer;
+}
+
+.arrowTrigger:hover {
+  color: var(--mantine-color-tide-7);
+}
+
+.arrowTrigger:focus-visible {
+  outline: 2px solid var(--mantine-color-tide-6);
+  outline-offset: 2px;
+}
+
+.arrowTrigger:disabled {
+  cursor: not-allowed;
+}
+
+.dropdown {
+  min-width: 9rem;
+}
