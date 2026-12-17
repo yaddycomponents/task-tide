@@ -1,0 +1,46 @@
+.compact {
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--mantine-color-red-text);
+    text-decoration: underline;
+  }
+}
+
+.holdButton {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--mantine-color-white) 25%, transparent);
+    content: '';
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  &[data-holding]::before {
+    animation: hold-progress 1500ms linear both;
+  }
+}
+
+.holdContent {
+  position: relative;
+}
+
+@keyframes hold-progress {
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holdButton[data-holding]::before {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

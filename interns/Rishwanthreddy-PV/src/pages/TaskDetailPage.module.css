@@ -1,0 +1,14 @@
+.details,
+.detailValue {
+  margin: 0;
+}
+
+.breakText,
+.detailValue,
+.description {
+  overflow-wrap: anywhere;
+}
+
+.description {
+  white-space: pre-wrap;
+}

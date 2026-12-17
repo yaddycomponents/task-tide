@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .squash {
+    animation: theme-squash 240ms ease-in-out;
+  }
+}
+
+@keyframes theme-squash {
+  0%, 100% { transform: scale(1); }
+  32% { transform: scale(1.08, 0.86); }
+  68% { transform: scale(0.95, 1.06); }
+}

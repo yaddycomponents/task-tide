@@ -1,0 +1,7 @@
+﻿.main {
+  background-color: var(--mantine-color-body);
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    padding-bottom: calc(var(--mantine-spacing-xl) + var(--mantine-spacing-md));
+  }
+}

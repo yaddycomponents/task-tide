@@ -1,0 +1,9 @@
+.compact {
+  color: var(--mantine-color-tide-text);
+  font-size: var(--mantine-font-size-sm);
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}

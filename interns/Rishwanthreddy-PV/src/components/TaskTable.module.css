@@ -1,0 +1,75 @@
+.table {
+  table-layout: fixed;
+}
+
+.header {
+  background-color: var(--mantine-color-default-hover);
+
+  th {
+    padding-block: var(--mantine-spacing-xs);
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 500;
+  }
+
+  th:nth-child(2) { width: 8.25rem; }
+  th:nth-child(3) { width: 7.5rem; }
+  th:nth-child(4) { width: 11rem; }
+  th:nth-child(5) { width: 10rem; }
+  th:nth-child(6) { width: 7.5rem; }
+}
+
+@media (min-width: 90em) {
+  .header {
+    th:nth-child(1) { width: 34%; }
+    th:nth-child(2) { width: 12.5%; }
+    th:nth-child(3) { width: 11.5%; }
+    th:nth-child(4) { width: 16%; }
+    th:nth-child(5) { width: 15%; }
+    th:nth-child(6) { width: 11%; }
+  }
+}
+
+.table[data-sample-only] .header th:first-child {
+  width: auto;
+}
+
+@media (max-width: 78em) {
+  .actionsHeader,
+  .actionsCell {
+    position: sticky;
+    inset-inline-end: 0;
+    border-inline-start: 1px solid var(--mantine-color-default-border);
+    background-color: var(--mantine-color-body);
+  }
+
+  .actionsHeader {
+    background-color: var(--mantine-color-default-hover);
+  }
+}
+
+.assigneeName {
+  overflow-wrap: anywhere;
+}
+
+.statusButton {
+  font-family: inherit;
+
+  &:enabled {
+    cursor: pointer;
+  }
+}
+
+.taskLink {
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--mantine-color-tide-text);
+    text-decoration: underline;
+  }
+}
