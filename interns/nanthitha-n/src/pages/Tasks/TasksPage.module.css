@@ -1,0 +1,241 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+  margin-bottom: var(--mantine-spacing-lg);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+}
+
+.card {
+  background-color: var(--mantine-color-white);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-md);
+}
+
+@media (min-width: 62em) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.segmentedGroup {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+.segmentButton {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--mantine-color-gray-3);
+  background-color: var(--mantine-color-white);
+  color: var(--mantine-color-gray-7);
+  padding: 6px 12px;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.segmentButton:last-child {
+  border-right: 0;
+}
+
+.segmentButton:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.segmentButtonActive {
+  background-color: var(--mantine-color-gray-1);
+  color: var(--mantine-color-dark-9);
+  font-weight: 600;
+}
+
+.filterControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+}
+
+.searchInput {
+  width: 100%;
+}
+
+.selectInput {
+  width: 100%;
+}
+
+@media (min-width: 48em) {
+  .searchInput {
+    width: 210px;
+  }
+
+  .selectInput {
+    width: 136px;
+  }
+}
+
+.urlPreviewBar {
+  padding: 8px var(--mantine-spacing-md);
+  background-color: var(--mantine-color-gray-0);
+  border-top: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-gray-6);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.table th {
+  text-align: left;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 500;
+  color: var(--mantine-color-gray-6);
+  padding: 10px var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.table td {
+  padding: 12px var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  font-size: var(--mantine-font-size-sm);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.taskCell {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+}
+
+.taskTitleLink {
+  color: var(--mantine-color-dark-8);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.taskTitleLink:hover {
+  color: var(--mantine-color-tide-6);
+  text-decoration: underline;
+}
+
+.assigneeCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.assigneeAvatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--mantine-color-tide-1);
+  color: var(--mantine-color-tide-8);
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dueOverdue {
+  color: var(--mantine-color-red-7);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dueNormal {
+  color: var(--mantine-color-gray-6);
+  white-space: nowrap;
+}
+
+.actionsCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mantine-spacing-sm);
+  white-space: nowrap;
+}
+
+.actionEdit {
+  color: var(--mantine-color-tide-6);
+  text-decoration: none;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+}
+
+.actionEdit:hover {
+  text-decoration: underline;
+}
+
+.actionDelete {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--mantine-color-dark-7);
+  text-decoration: none;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.actionDelete:hover {
+  color: var(--mantine-color-red-7);
+  text-decoration: underline;
+}
+
+.footerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+  padding: 12px var(--mantine-spacing-md);
+  border-top: 1px solid var(--mantine-color-gray-2);
+}
+
+.stateBox {
+  padding: var(--mantine-spacing-xl);
+}

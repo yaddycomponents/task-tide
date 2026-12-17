@@ -1,0 +1,1 @@
+export { BonusPlaceholderPage } from './BonusPlaceholderPage';

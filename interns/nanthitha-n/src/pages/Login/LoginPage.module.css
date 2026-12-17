@@ -1,0 +1,33 @@
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-md);
+  background-color: var(--mantine-color-gray-0);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.logoMark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-tide-6);
+  color: var(--mantine-color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}

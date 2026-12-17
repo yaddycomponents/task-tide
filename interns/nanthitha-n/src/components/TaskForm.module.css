@@ -1,0 +1,25 @@
+.formCard {
+  max-width: 680px;
+  background-color: var(--mantine-color-white);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--mantine-spacing-md);
+}
+
+@media (min-width: 48em) {
+  .twoCol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mantine-spacing-sm);
+  margin-top: var(--mantine-spacing-sm);
+}

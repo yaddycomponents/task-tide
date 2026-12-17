@@ -1,0 +1,107 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--mantine-spacing-md);
+  background-color: var(--mantine-color-white);
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.logoMark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-tide-6);
+  color: var(--mantine-color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.searchForm {
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.shortcutBadge {
+  font-size: 11px;
+  color: var(--mantine-color-gray-5);
+  font-weight: 500;
+}
+
+.navList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  padding: 8px 10px;
+  border-radius: var(--mantine-radius-md);
+  text-decoration: none;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  color: var(--mantine-color-gray-7);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.navLink:hover {
+  background-color: var(--mantine-color-gray-0);
+  color: var(--mantine-color-dark-8);
+}
+
+.navLinkActive {
+  background-color: var(--mantine-color-gray-1);
+  color: var(--mantine-color-dark-9);
+  font-weight: 600;
+}
+
+.navIcon {
+  color: var(--mantine-color-gray-6);
+  flex-shrink: 0;
+}
+
+.navLinkActive .navIcon {
+  color: var(--mantine-color-dark-9);
+}
+
+.accountFooter {
+  margin-top: auto;
+  padding-top: var(--mantine-spacing-md);
+  border-top: 1px solid var(--mantine-color-gray-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+}
+
+.accountRow {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  min-width: 0;
+}
+
+.accountAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: var(--mantine-color-tide-1);
+  color: var(--mantine-color-tide-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  flex-shrink: 0;
+}
