@@ -1,0 +1,19 @@
+.content, .header {
+  background: var(--tt-color-card-background);
+  color: var(--tt-color-text-primary);
+}
+.content {
+  border: var(--tt-card-border-width) solid var(--tt-color-border-default);
+  border-radius: var(--tt-radius-card);
+  box-shadow: var(--tt-shadow-panel);
+}
+.title {
+  font-size: var(--tt-font-size-section-heading);
+  font-weight: var(--tt-font-weight-section-heading);
+  overflow-wrap: anywhere;
+}
+.body {
+  display: grid;
+  gap: var(--mantine-spacing-lg);
+  overflow-wrap: anywhere;
+}

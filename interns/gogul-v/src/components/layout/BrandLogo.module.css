@@ -1,0 +1,26 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  color: var(--tt-color-text-primary);
+}
+
+.mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: var(--tt-radius-button);
+  background: var(--tt-color-primary);
+  color: var(--tt-color-card-background);
+  font-size: var(--tt-font-size-section-heading);
+  font-weight: var(--tt-font-weight-section-heading);
+  line-height: var(--tt-line-height-section-heading);
+}
+
+.name {
+  font-size: var(--tt-font-size-section-heading);
+  font-weight: var(--tt-font-weight-section-heading);
+  line-height: var(--tt-line-height-section-heading);
+}

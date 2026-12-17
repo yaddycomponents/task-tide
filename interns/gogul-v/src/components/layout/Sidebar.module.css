@@ -1,0 +1,9 @@
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-md) 24px;
+}

@@ -1,0 +1,10 @@
+.root {
+  min-width: 0;
+  padding: var(--mantine-spacing-lg);
+  border: var(--tt-card-border-width) solid var(--tt-color-border-default);
+  border-radius: var(--tt-radius-card);
+  background: var(--tt-color-card-background);
+  color: var(--tt-color-text-primary);
+  box-shadow: var(--tt-shadow-card);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,40 @@
+.root {
+  width: 100%;
+}
+
+.input {
+  height: 40px;
+  min-height: 40px;
+  border: 1px solid var(--tt-color-border-input);
+  border-radius: var(--tt-radius-input);
+  background: var(--tt-color-card-background);
+  color: var(--tt-color-text-primary);
+  font-size: var(--tt-font-size-navigation);
+  line-height: var(--tt-line-height-navigation);
+}
+
+.input::placeholder {
+  color: var(--tt-color-text-placeholder);
+  opacity: 1;
+}
+
+.input:focus,
+.input:focus-visible {
+  border-color: var(--tt-color-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tt-color-primary);
+}
+
+.section {
+  color: var(--tt-color-text-placeholder);
+}
+
+.shortcut {
+  border: 1px solid var(--tt-color-border-default);
+  border-radius: var(--tt-radius-navigation);
+  background: var(--tt-color-page-background);
+  color: var(--tt-color-text-tertiary);
+  font-size: var(--tt-font-size-badge);
+  font-weight: var(--tt-font-weight-badge);
+  line-height: var(--tt-line-height-badge);
+}

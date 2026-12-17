@@ -1,0 +1,22 @@
+.root {
+  display: grid;
+  min-width: 0;
+  gap: var(--mantine-spacing-md);
+  overflow-wrap: anywhere;
+}
+.title {
+  color: var(--tt-color-text-primary);
+  font-size: var(--tt-font-size-section-heading);
+  font-weight: var(--tt-font-weight-section-heading);
+  line-height: var(--tt-line-height-section-heading);
+}
+.description {
+  color: var(--tt-color-text-secondary);
+  font-size: var(--tt-font-size-body);
+  line-height: var(--tt-line-height-body);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-sm);
+}

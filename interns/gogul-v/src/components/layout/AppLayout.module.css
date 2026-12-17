@@ -1,0 +1,34 @@
+.root {
+  min-height: 100vh;
+  background: var(--tt-color-page-background);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--mantine-spacing-md);
+  border-bottom: var(--tt-card-border-width) solid var(--tt-color-border-default);
+  background: var(--tt-color-card-background);
+}
+
+.navbar {
+  background: var(--tt-color-card-background);
+  border-right: var(--tt-card-border-width) solid var(--tt-color-border-default);
+}
+
+.sidebarContent {
+  display: flex;
+  flex: 1;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.main {
+  min-height: 100vh;
+}
+
+@media (min-width: $mantine-breakpoint-sm) {
+  .header {
+    display: none;
+  }
+}

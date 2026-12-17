@@ -1,0 +1,21 @@
+.button {
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding-block: var(--mantine-spacing-xs);
+  border-radius: var(--tt-radius-button);
+}
+.button span { white-space: normal; }
+.button:focus-visible {
+  outline: 2px solid var(--tt-color-primary);
+  outline-offset: 2px;
+}
+.destructive {
+  color: var(--tt-priority-urgent-text);
+  background: var(--tt-priority-urgent-background);
+  border-color: var(--tt-priority-urgent-border);
+}
+.destructive:hover:not(:disabled) {
+  background: var(--tt-priority-urgent-border);
+  color: var(--tt-priority-urgent-text);
+}

@@ -1,0 +1,30 @@
+.card, .list, .table {
+  display: grid;
+  gap: var(--mantine-spacing-sm);
+}
+.card {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+.item {
+  min-width: 0;
+  display: grid;
+  gap: var(--mantine-spacing-xs);
+}
+.card .item {
+  padding: var(--mantine-spacing-md);
+  border: var(--tt-card-border-width) solid var(--tt-color-border-default);
+  border-radius: var(--tt-radius-card);
+}
+.table .item {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.block {
+  height: var(--mantine-spacing-lg);
+  border-radius: var(--tt-radius-navigation);
+}
+.card .block:first-child {
+  height: 4rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .block::after { animation: none; }
+}

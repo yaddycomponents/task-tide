@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+
+  --tt-color-primary: #0B7A6B;
+  --tt-color-page-background: #FAFAFA;
+  --tt-color-card-background: #FFFFFF;
+  --tt-color-text-primary: #181D27;
+  --tt-color-text-secondary: #535862;
+  --tt-color-text-tertiary: #414651;
+  --tt-color-text-placeholder: #717680;
+  --tt-color-border-default: #E9EAEB;
+  --tt-color-border-input: #D5D7DA;
+  --tt-color-progress-track: #F5F5F5;
+
+  --tt-status-todo-background: #FAFAFA;
+  --tt-status-todo-text: #414651;
+  --tt-status-todo-border: #E9EAEB;
+  --tt-status-in-progress-background: #EFF8FF;
+  --tt-status-in-progress-text: #175CD3;
+  --tt-status-in-progress-border: #B2DDFF;
+  --tt-status-done-background: #ECFDF3;
+  --tt-status-done-text: #067647;
+  --tt-status-done-border: #ABEFC6;
+
+  --tt-priority-low-background: #FAFAFA;
+  --tt-priority-low-text: #414651;
+  --tt-priority-low-border: #E9EAEB;
+  --tt-priority-medium-background: #FFFAEB;
+  --tt-priority-medium-text: #B54708;
+  --tt-priority-medium-border: #FEDF89;
+  --tt-priority-high-background: #FEF6EE;
+  --tt-priority-high-text: #B93815;
+  --tt-priority-high-border: #F9DBAF;
+  --tt-priority-urgent-background: #FEF3F2;
+  --tt-priority-urgent-text: #B42318;
+  --tt-priority-urgent-border: #FECDCA;
+
+  --tt-font-family: 'Inter', sans-serif;
+  --tt-font-size-statistic-number: 30px;
+  --tt-line-height-statistic-number: 38px;
+  --tt-font-weight-statistic-number: 600;
+  --tt-font-size-page-heading: 24px;
+  --tt-line-height-page-heading: 32px;
+  --tt-font-weight-page-heading: 600;
+  --tt-font-size-section-heading: 18px;
+  --tt-line-height-section-heading: 28px;
+  --tt-font-weight-section-heading: 600;
+  --tt-font-size-column-heading: 16px;
+  --tt-line-height-column-heading: 24px;
+  --tt-font-weight-column-heading: 600;
+  --tt-font-size-page-subtitle: 16px;
+  --tt-line-height-page-subtitle: 24px;
+  --tt-font-weight-page-subtitle: 400;
+  --tt-font-size-navigation: 15px;
+  --tt-line-height-navigation: 22px;
+  --tt-font-weight-navigation: 600;
+  --tt-font-size-task-title: 14px;
+  --tt-line-height-task-title: 20px;
+  --tt-font-weight-task-title: 600;
+  --tt-font-size-body: 14px;
+  --tt-line-height-body: 20px;
+  --tt-font-weight-body: 400;
+  --tt-font-size-small-button: 13px;
+  --tt-line-height-small-button: 20px;
+  --tt-font-weight-small-button: 600;
+  --tt-font-size-badge: 12px;
+  --tt-line-height-badge: 18px;
+  --tt-font-weight-badge: 500;
+
+  --tt-radius-navigation: 6px;
+  --tt-radius-button: 8px;
+  --tt-radius-input: 8px;
+  --tt-radius-card: 12px;
+  --tt-radius-badge: 999px;
+  --tt-radius-avatar: 999px;
+  --tt-card-border-width: 1px;
+  --tt-shadow-card: 0 1px 1px #0A0D120D;
+  --tt-shadow-panel: 0 1px 2px #0A0D120D;
+}
+
+[data-mantine-color-scheme='dark'] {
+  color-scheme: dark;
+
+  --tt-color-primary: #2DD4BF;
+  --tt-color-page-background: #0F1413;
+  --tt-color-card-background: #181D1B;
+  --tt-color-text-primary: #F8FAFC;
+  --tt-color-text-secondary: #C2C9C5;
+  --tt-color-text-tertiary: #D0D5D2;
+  --tt-color-text-placeholder: #98A2B3;
+  --tt-color-border-default: #34403D;
+  --tt-color-border-input: #47534F;
+  --tt-color-progress-track: #27312F;
+
+  --tt-status-todo-background: #1B2421;
+  --tt-status-todo-text: #D0D5D2;
+  --tt-status-todo-border: #3A4945;
+  --tt-status-in-progress-background: #102A43;
+  --tt-status-in-progress-text: #84CAFF;
+  --tt-status-in-progress-border: #2A70B8;
+  --tt-status-done-background: #0E2B1D;
+  --tt-status-done-text: #6CE9A6;
+  --tt-status-done-border: #2D8A5D;
+
+  --tt-priority-low-background: #1B2421;
+  --tt-priority-low-text: #D0D5D2;
+  --tt-priority-low-border: #3A4945;
+  --tt-priority-medium-background: #342A12;
+  --tt-priority-medium-text: #FEDF89;
+  --tt-priority-medium-border: #806B2A;
+  --tt-priority-high-background: #3A2118;
+  --tt-priority-high-text: #FEC84B;
+  --tt-priority-high-border: #8D4A2B;
+  --tt-priority-urgent-background: #3A1F21;
+  --tt-priority-urgent-text: #FDA29B;
+  --tt-priority-urgent-border: #9B3A3A;
+}
