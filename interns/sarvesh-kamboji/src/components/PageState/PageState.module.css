@@ -1,0 +1,23 @@
+.state {
+  align-items: center;
+  border: rem(1px) solid var(--mantine-color-gray-2);
+  border-radius: var(--mantine-radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: rem(280px);
+  padding: var(--mantine-spacing-xl);
+  text-align: center;
+}
+
+.icon {
+  align-items: center;
+  background: var(--mantine-color-tide-0);
+  border-radius: var(--mantine-radius-xl);
+  color: var(--mantine-color-tide-7);
+  display: flex;
+  font-size: rem(24px);
+  height: rem(52px);
+  justify-content: center;
+  width: rem(52px);
+}

@@ -1,0 +1,6 @@
+.card {
+  background: var(--mantine-color-body);
+  border: rem(1px) solid var(--mantine-color-default-border);
+  border-radius: rem(12px);
+  overflow: hidden;
+}

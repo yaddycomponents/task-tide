@@ -1,0 +1,44 @@
+.page {
+  margin-inline: auto;
+  max-width: rem(900px);
+  padding: var(--mantine-spacing-xl);
+}
+
+.formCard {
+  margin-top: var(--mantine-spacing-xl);
+}
+
+.formGrid {
+  display: grid;
+  gap: var(--mantine-spacing-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  border-top: rem(1px) solid var(--mantine-color-gray-2);
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  justify-content: flex-end;
+  margin-top: var(--mantine-spacing-lg);
+  padding-top: var(--mantine-spacing-lg);
+}
+
+.metadata {
+  background: var(--mantine-color-gray-0);
+  border: rem(1px) solid var(--mantine-color-gray-2);
+  border-radius: var(--mantine-radius-md);
+}
+
+@media (max-width: $mantine-breakpoint-sm) {
+  .page {
+    padding: var(--mantine-spacing-md);
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}

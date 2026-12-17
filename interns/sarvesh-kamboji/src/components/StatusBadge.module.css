@@ -1,0 +1,28 @@
+.badge {
+  --badge-fz: var(--mantine-font-size-xs);
+  --badge-height: rem(22px);
+  --badge-padding-x: rem(8px);
+  cursor: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: rem(18px);
+  text-transform: none;
+}
+
+.sampleBadge {
+  --badge-fz: var(--mantine-font-size-xs);
+  --badge-height: rem(22px);
+  --badge-padding-x: rem(8px);
+  border: rem(1px) solid var(--mantine-color-default-border);
+  color: var(--mantine-color-dimmed);
+  cursor: default;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: rem(18px);
+  text-transform: none;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}

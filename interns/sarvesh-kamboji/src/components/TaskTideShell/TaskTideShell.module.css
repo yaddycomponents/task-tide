@@ -1,0 +1,138 @@
+.shell {
+  min-height: 100dvh;
+  background: var(--mantine-color-body);
+}
+
+.header {
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  background: var(--mantine-color-white);
+}
+
+.navbar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--mantine-color-gray-2);
+  background: var(--mantine-color-white);
+  padding: var(--mantine-spacing-lg);
+}
+
+.brand {
+  align-items: center;
+  color: var(--mantine-color-gray-9);
+  display: flex;
+  font-size: var(--mantine-font-size-lg);
+  font-weight: 700;
+  gap: var(--mantine-spacing-sm);
+  letter-spacing: -0.02em;
+}
+
+.brandMark {
+  align-items: center;
+  background: var(--mantine-color-tide-6);
+  border-radius: var(--mantine-radius-md);
+  color: var(--mantine-color-white);
+  display: inline-flex;
+  font-size: var(--mantine-font-size-lg);
+  font-weight: 700;
+  height: rem(34px);
+  justify-content: center;
+  line-height: 1;
+  width: rem(34px);
+}
+
+.search {
+  margin-top: var(--mantine-spacing-xl);
+}
+
+.shortcut {
+  color: var(--mantine-color-gray-6);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.navigation {
+  margin-top: var(--mantine-spacing-xl);
+}
+
+.navLink {
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-gray-8);
+  font-weight: 600;
+}
+
+.navLink[data-active] {
+  background: var(--mantine-color-tide-0);
+  color: var(--mantine-color-tide-8);
+}
+
+.navIcon {
+  color: currentColor;
+  font-size: var(--mantine-font-size-lg);
+  line-height: 1;
+}
+
+.account {
+  align-items: center;
+  background: var(--mantine-color-body);
+  border: 0;
+  border-top: rem(1px) solid var(--mantine-color-default-border);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: var(--mantine-spacing-sm);
+  justify-content: space-between;
+  padding: var(--mantine-spacing-md) 0 0;
+  text-align: left;
+  width: 100%;
+}
+
+.accountAvatar {
+  background: var(--mantine-color-tide-1);
+  color: var(--mantine-color-tide-8);
+  font-size: rem(13px);
+  font-weight: 600;
+}
+
+.accountTitle {
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  line-height: rem(20px);
+}
+
+.accountSubtitle {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+  line-height: rem(16px);
+}
+
+.logoutIcon {
+  color: var(--mantine-color-dimmed);
+  flex-shrink: 0;
+  transition: color 120ms ease;
+}
+
+.account:hover .logoutIcon {
+  color: var(--mantine-color-text);
+}
+
+.account:focus-visible {
+  border-radius: var(--mantine-radius-sm);
+  outline: rem(2px) solid var(--mantine-primary-color-filled);
+  outline-offset: rem(2px);
+}
+
+.workspace {
+  background: var(--mantine-color-body);
+  min-height: 100dvh;
+}
+
+@media (max-width: $mantine-breakpoint-sm) {
+  .navbar {
+    padding: var(--mantine-spacing-md);
+  }
+
+  .workspace {
+    min-height: calc(100dvh - var(--app-shell-header-height));
+  }
+}
