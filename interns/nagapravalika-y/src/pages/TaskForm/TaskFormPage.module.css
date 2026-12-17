@@ -1,0 +1,30 @@
+.container {
+  max-width: 44rem;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--mantine-spacing-md);
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--mantine-spacing-md);
+}
+
+.assigneeAvatar {
+  background-color: var(--mantine-color-tide-1);
+  color: var(--mantine-color-tide-8);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
