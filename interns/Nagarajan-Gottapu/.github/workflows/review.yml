@@ -1,0 +1,83 @@
+name: Submission check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: One intern folder only
+        id: folder
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$BASE"...HEAD > changed.txt
+          echo "Changed files:"; cat changed.txt
+          outside=$(grep -v '^interns/[^/]\+/' changed.txt || true)
+          folders=$(grep -o '^interns/[^/]\+' changed.txt | sort -u || true)
+          count=$(echo "$folders" | grep -c . || true)
+          {
+            echo "## Submission check"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$outside" ]; then
+            echo "- ✗ Files changed outside \`interns/<your-name>/\`:" >> "$GITHUB_STEP_SUMMARY"
+            echo "$outside" | sed 's/^/  - `/; s/$/`/' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if [ "$count" -ne 1 ]; then
+            echo "- ✗ This PR changes $count intern folders. Change only your own." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "- ✓ Only \`$folders/\` changed." >> "$GITHUB_STEP_SUMMARY"
+          echo "dir=$folders" >> "$GITHUB_OUTPUT"
+
+      - name: No token or .env committed
+        run: |
+          d="${{ steps.folder.outputs.dir }}"
+          bad=$(git ls-files "$d" | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$' || true)
+          if [ -n "$bad" ]; then
+            echo "- ✗ \`.env\` file committed: $bad. Remove it; the token never goes in a file." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if git grep -nIE 'Bearer [A-Za-z0-9]{40,}|VITE_[A-Z_]*TOKEN' -- "$d" ':!**/package-lock.json'; then
+            echo "- ✗ Something that looks like a token is in the code. Remove it." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "- ✓ No token or \`.env\` found." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and build
+        working-directory: ${{ steps.folder.outputs.dir }}
+        run: |
+          if [ ! -f package-lock.json ]; then
+            echo "- ✗ No \`package-lock.json\` in your folder. Run \`npm install\` and commit it." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          npm ci
+          if npm run build; then
+            echo "- ✓ \`npm ci\` and \`npm run build\` passed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- ✗ \`npm run build\` failed. Run it locally and fix the errors." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: REPORT.md check
+        if: always() && steps.folder.outputs.dir != ''
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 .github/scripts/report_check.py "${{ steps.folder.outputs.dir }}" "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
