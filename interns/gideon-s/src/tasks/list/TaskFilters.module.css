@@ -1,0 +1,10 @@
+.button {
+  max-width: 100%;
+}
+.button svg {
+  color: var(--mantine-color-gray-4);
+}
+.assigneeDropdown {
+  width: 17rem;
+  max-width: calc(100vw - 2rem);
+}

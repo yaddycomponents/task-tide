@@ -1,0 +1,27 @@
+/* Card around the details: 12px radius, light border, small shadow, max 640px wide */
+.panel {
+  max-width: 40rem;
+  padding: var(--mantine-spacing-xl);
+  border: 1px solid var(--mantine-color-gray-2);
+  border-radius: var(--mantine-radius-lg);
+  box-shadow: var(--mantine-shadow-xs);
+}
+
+/* Two columns: label on the left, value on the right */
+.details {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  margin: 0;
+}
+
+.details dt {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-sm);
+}
+
+.details dd {
+  margin: 0;
+  font-size: var(--mantine-font-size-sm);
+  white-space: pre-wrap;
+}

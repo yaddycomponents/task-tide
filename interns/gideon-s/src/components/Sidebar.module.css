@@ -1,0 +1,110 @@
+/* Sidebar parts, measured from the Figma "Sidebar" (docs/figma-spec.md, section 3). */
+
+/* Logo row: 8px in from the left, 32px logomark, "TaskTide" 18/28 600 */
+.logo {
+  padding-left: 0.5rem;
+}
+
+.logomark {
+  flex-shrink: 0;
+  color: var(--mantine-color-tide-6);
+}
+
+.logoText {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  color: var(--mantine-color-text);
+}
+
+/* Search box: 40px tall, 8px radius, 12px sides, "Search" 15/22 in the placeholder grey */
+.searchInput {
+  height: 2.5rem;
+  border-radius: var(--mantine-radius-md);
+  font-size: 0.9375rem;
+}
+
+.searchSection {
+  color: var(--mantine-color-gray-4);
+}
+
+/* "⌘K" hint: 12/18 500 */
+.shortcut {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+  color: var(--mantine-color-gray-5);
+}
+
+/* Nav items sit 2px apart */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+/* Nav item: 40px tall, 12px sides, 6px radius, 12px from icon to label */
+.navLink {
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-gray-7);
+}
+
+.navLink:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+/* Mantine tints the active link with the primary colour; the design uses a grey background */
+.navLink[data-active] {
+  background-color: var(--mantine-color-gray-0);
+  color: var(--mantine-color-text);
+}
+
+.navLabel {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+
+.navIcon {
+  margin-inline-end: 0.75rem;
+  color: var(--mantine-color-gray-4);
+}
+
+.logout {
+  color: var(--mantine-color-gray-4);
+}
+
+/* Account row: divider above, 20px top padding, 8px sides */
+.account {
+  padding: 1.25rem 0.5rem 0;
+  border-top: 1px solid var(--mantine-color-gray-2);
+}
+
+/* 40px avatar: tide.1 fill, initials 15/22 600 in tide.8 */
+.accountAvatar {
+  background-color: var(--mantine-color-tide-1);
+  color: var(--mantine-color-tide-8);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* Takes the free space so the logout icon sits at the far right */
+.accountText {
+  flex: 1;
+  min-width: 0;
+}
+
+.accountName {
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--mantine-color-text);
+}
+
+.accountStatus {
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+  color: var(--mantine-color-gray-6);
+}

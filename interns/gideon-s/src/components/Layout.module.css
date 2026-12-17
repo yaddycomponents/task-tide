@@ -1,0 +1,28 @@
+/* Sidebar box and main area padding from the Figma design (docs/figma-spec.md, sections 3 and 4). */
+
+/* Sidebar: 32px top, 16px sides, 24px bottom, 24px between blocks, light right border */
+.navbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 1rem 1.5rem;
+  border-right: 1px solid var(--mantine-color-gray-2);
+}
+
+/* Main: 32px top and sides, 48px bottom */
+.main {
+  padding-top: 2rem;
+  padding-right: 2rem;
+  padding-bottom: 3rem;
+  /* Mantine adds the sidebar width on the left; keep it and add our 32px */
+  padding-left: calc(var(--app-shell-navbar-offset, 0rem) + 2rem);
+  background-color: var(--mantine-color-white);
+}
+
+/* Phones: less padding so the content has room */
+@media (max-width: $mantine-breakpoint-sm) {
+  .main {
+    padding: 1rem;
+    padding-top: calc(var(--app-shell-header-offset, 0rem) + 1rem);
+  }
+}

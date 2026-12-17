@@ -1,0 +1,198 @@
+/* Tasks page layout, measured from docs/design-spec.md (Figma frame "Tasks list"). */
+
+/* Header row: 60px tall, 24px above the panel */
+.header {
+  align-items: flex-end;
+  min-height: 3.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Title and subtitle stacked with a 4px gap */
+.headingText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.title {
+  font-size: 1.375rem;
+  line-height: 1.875rem;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: var(--mantine-color-gray-6);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* Card around the table: 12px radius, 1px border, small shadow (x0 y1 blur2, 5%) */
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--mantine-color-gray-2);
+  border-radius: 0.75rem;
+  background-color: var(--mantine-color-white);
+  box-shadow: 0 1px 2px rgb(10 13 18 / 0.05);
+}
+
+/* Toolbar: 16px / 20px padding, divider below */
+.toolbar {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+/* Status segments: 42px tall, 8px radius, 1px border, white */
+.segments {
+  padding: 0;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: 0.5rem;
+  background-color: var(--mantine-color-white);
+}
+
+/* Active segment: grey background, no shadow */
+.segmentIndicator {
+  border-radius: 0;
+  box-shadow: none;
+  background-color: var(--mantine-color-gray-0);
+}
+
+/* 1px divider on the right of every segment except the last */
+.segmentControl:not(:last-of-type) {
+  border-right: 1px solid var(--mantine-color-gray-3);
+}
+
+/* Each segment: 40px tall (10px + 20px line + 10px), 16px sides, 14/20 weight 600 */
+.segmentLabel {
+  padding: 0.625rem 1rem;
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--mantine-color-gray-7);
+}
+
+.segmentLabel[data-active] {
+  color: var(--mantine-color-text);
+}
+
+/* Search: 280 × 40 on desktop, full width when the toolbar wraps on a phone */
+.search {
+  width: 17.5rem;
+  max-width: 100%;
+}
+
+.searchInput {
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.filters {
+  margin-left: auto;
+}
+.table {
+  table-layout: fixed;
+}
+.table th,
+.table td {
+  padding-left: 0;
+  padding-right: 0;
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 1.25rem;
+  padding-right: 1rem;
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: 1.25rem;
+}
+.table td {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.colActions {
+  text-align: right;
+}
+
+/* URL row: 13/20 secondary text on the page grey, 10px / 20px padding */
+.urlRow {
+  padding: 0.625rem 1.25rem;
+  background-color: var(--mantine-color-gray-0);
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  color: var(--mantine-color-gray-6);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  word-break: break-all;
+}
+
+/* Loading, error and empty text inside the panel */
+.message {
+  padding: 1.25rem;
+  color: var(--mantine-color-gray-6);
+  font-size: var(--mantine-font-size-sm);
+}
+
+/* Column widths from the design; the Task column takes the rest */
+.colStatus,
+.colPriority {
+  width: 7.5rem;
+}
+
+.colAssignee {
+  width: 10.625rem;
+}
+
+.colDue {
+  width: 9.375rem;
+}
+
+.colActions {
+  width: 6.875rem;
+}
+
+/* Table header: 42px tall (12px + 18px line + 12px), page grey, 12/18 weight 500 */
+.tableHead {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.table th {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1.125rem;
+  font-weight: 500;
+  color: var(--mantine-color-gray-6);
+}
+
+/* Footer: 14px / 20px padding, divider above */
+.footer {
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--mantine-color-gray-2);
+}
+
+.footerText {
+  color: var(--mantine-color-gray-6);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+}
+
+@media (max-width: $mantine-breakpoint-sm) {
+  .toolbar {
+    padding: 1rem;
+    gap: 1rem;
+  }
+  .segments {
+    max-width: 100%;
+  }
+  .segmentLabel {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .filters {
+    margin-left: 0;
+    width: 100%;
+  }
+  .search {
+    width: 100%;
+  }
+}

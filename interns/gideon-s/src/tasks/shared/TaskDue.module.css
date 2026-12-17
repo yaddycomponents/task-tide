@@ -1,0 +1,12 @@
+/* Due date: 14/20 secondary text; overdue is red and bold */
+.due {
+  color: var(--mantine-color-gray-6);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.overdue {
+  color: var(--mantine-color-red-7);
+  font-weight: 600;
+}

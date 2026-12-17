@@ -1,0 +1,21 @@
+/* Shared Button look from the Figma design, applied to every Button through src/theme.ts. */
+
+/* Mantine reads each size from these variables, so redefining them here changes every button:
+   md (the default) = 40px tall, 14px sides; xs = 32px tall, 10px sides.
+   The label size is read from --mantine-font-size-*, so md labels are 14px and xs labels 13px. */
+.button {
+  --button-height-md: 2.5rem;
+  --button-padding-x-md: 0.875rem;
+  --button-height-xs: 2rem;
+  --button-padding-x-xs: 0.625rem;
+  --mantine-font-size-md: 0.875rem;
+  --mantine-font-size-xs: 0.8125rem;
+  border-radius: var(--mantine-radius-md);
+  font-weight: 600;
+  box-shadow: var(--mantine-shadow-xs);
+}
+
+/* 6px between the icon and the label */
+.buttonSection[data-position='left'] {
+  margin-inline-end: 0.375rem;
+}

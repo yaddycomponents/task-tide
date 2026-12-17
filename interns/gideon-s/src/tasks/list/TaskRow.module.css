@@ -1,0 +1,70 @@
+/* Text styles inside a Tasks table row, from docs/design-spec.md. */
+
+/* Task title: 14/20, weight 500, primary text */
+.title {
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+/* Assignee name and due date: 14/20, secondary text */
+.secondary {
+  color: var(--mantine-color-gray-6);
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+/* 24px avatar: tide.1 fill, 10px initials in tertiary grey */
+.avatar {
+  background-color: var(--mantine-color-tide-1);
+  color: var(--mantine-color-gray-7);
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+/* Edit / Delete: 13/20, weight 600 */
+.editLink,
+.deleteLink {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.editLink {
+  color: var(--mantine-color-tide-6);
+}
+
+.deleteLink {
+  color: var(--mantine-color-gray-7);
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--mantine-radius-sm);
+  transition:
+    transform 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.deleteLink:hover,
+.deleteLink:focus-visible {
+  color: var(--mantine-color-red-7);
+  background-color: var(--mantine-color-red-0);
+  box-shadow: var(--mantine-shadow-xs);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.deleteLink:active {
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deleteLink {
+    transition: none;
+  }
+  .deleteLink:hover,
+  .deleteLink:focus-visible {
+    transform: none;
+  }
+}

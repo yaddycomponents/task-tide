@@ -1,0 +1,48 @@
+/* Badge: 24px tall pill, 1px border, 2px/8px padding, 12px weight 500, normal case. */
+.pill {
+  height: 1.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* Each colour: shade 0 background, shade 2 border, shade 7 text */
+.gray {
+  background-color: var(--mantine-color-gray-0);
+  border-color: var(--mantine-color-gray-2);
+  color: var(--mantine-color-gray-7);
+}
+
+.blue {
+  background-color: var(--mantine-color-blue-0);
+  border-color: var(--mantine-color-blue-2);
+  color: var(--mantine-color-blue-7);
+}
+
+.green {
+  background-color: var(--mantine-color-green-0);
+  border-color: var(--mantine-color-green-2);
+  color: var(--mantine-color-green-7);
+}
+
+.yellow {
+  background-color: var(--mantine-color-yellow-0);
+  border-color: var(--mantine-color-yellow-2);
+  color: var(--mantine-color-yellow-7);
+}
+
+.orange {
+  background-color: var(--mantine-color-orange-0);
+  border-color: var(--mantine-color-orange-2);
+  color: var(--mantine-color-orange-7);
+}
+
+.red {
+  background-color: var(--mantine-color-red-0);
+  border-color: var(--mantine-color-red-2);
+  color: var(--mantine-color-red-7);
+}
