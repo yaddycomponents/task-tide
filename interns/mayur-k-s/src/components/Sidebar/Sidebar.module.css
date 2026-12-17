@@ -1,0 +1,131 @@
+.sidebar {
+  --sidebar-bottom-padding: 1.5rem;
+  --sidebar-section-gap: 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--mantine-color-white);
+  border-right: 1px solid #e9eaeb;
+  padding: 2rem 1rem var(--sidebar-bottom-padding);
+}
+
+.brandRow {
+  padding-left: 0.5rem;
+  margin-bottom: var(--sidebar-section-gap);
+}
+
+.searchWrap {
+  margin-bottom: var(--sidebar-section-gap);
+}
+
+.searchInput {
+  width: 100%;
+}
+
+.searchInputInput {
+  box-sizing: border-box;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border-color: var(--tasktide-control-border);
+  background-color: var(--mantine-color-white);
+  color: var(--tasktide-muted);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+.searchInputInput:disabled {
+  background-color: var(--mantine-color-white);
+  color: var(--mantine-color-dimmed);
+  opacity: 0.85;
+}
+
+.shortcutKey {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--tasktide-subtle);
+  line-height: 1.125rem;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.navLink {
+  min-height: 2.5rem;
+  border-radius: 0.375rem;
+  padding-inline: var(--mantine-spacing-sm);
+  color: var(--tasktide-text);
+  --nl-bg: transparent;
+  --nl-hover: var(--mantine-color-gray-0);
+  --nl-color: var(--tasktide-text);
+}
+
+.navLink[data-active] {
+  --nl-bg: var(--tasktide-surface-subtle);
+  --nl-hover: var(--tasktide-surface-subtle);
+  --nl-color: var(--tasktide-ink);
+  background-color: var(--tasktide-surface-subtle);
+  color: var(--tasktide-ink);
+}
+
+.navLabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+}
+
+.navSection {
+  color: inherit;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 0;
+}
+
+.accountRow {
+  padding-top: 1.25rem;
+  padding-inline: 0.5rem;
+}
+
+.avatar {
+  background-color: var(--mantine-color-tide-1);
+  color: var(--mantine-color-tide-9);
+  font-weight: 600;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.accountMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.accountTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tasktide-ink);
+  line-height: 1.25rem;
+}
+
+.accountSubtitle {
+  font-size: 0.875rem;
+  color: var(--mantine-color-dimmed);
+  line-height: 1.25rem;
+}
+
+@mixin smaller-than $mantine-breakpoint-sm {
+  .searchInputInput {
+    min-height: 2.75rem;
+  }
+
+  .navLink {
+    min-height: 2.75rem;
+  }
+}

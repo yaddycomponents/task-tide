@@ -1,0 +1,39 @@
+.page {
+  width: 100%;
+  max-width: 40rem;
+  min-width: 0;
+}
+
+.form {
+  width: 100%;
+  min-width: 0;
+}
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--mantine-color-white);
+}
+
+@mixin smaller-than $mantine-breakpoint-sm {
+  .fieldColumns {
+    flex-direction: column;
+  }
+
+  .formActions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .formActions :global(.mantine-Button-root) {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .form :global(.mantine-Input-input),
+  .form :global(.mantine-Textarea-input),
+  .form :global(.mantine-Select-input) {
+    min-height: 2.75rem;
+  }
+}

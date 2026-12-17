@@ -1,0 +1,34 @@
+body {
+  margin: 0;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+:root {
+  --tasktide-white: #ffffff;
+  --tasktide-ink: #181d27;
+  --tasktide-text: #414651;
+  --tasktide-muted: #535862;
+  --tasktide-subtle: #717680;
+  --tasktide-border: #e9eaec;
+  --tasktide-control-border: #d5d7da;
+  --tasktide-surface-subtle: #fafafa;
+  --tasktide-mint: #ccfbf1;
+  --tasktide-green: #0b7a6b;
+  --tasktide-red-bg: #fef3f2;
+  --tasktide-red-border: #fecdca;
+  --tasktide-red-text: #b42318;
+  --tasktide-orange-bg: #fef6ee;
+  --tasktide-orange-border: #f9dbaf;
+  --tasktide-orange-text: #b93815;
+  --tasktide-yellow-bg: #fffaeb;
+  --tasktide-yellow-text: #b54708;
+  --tasktide-shadow: 0 1px 2px rgb(10 13 18 / 5%);
+}

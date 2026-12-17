@@ -1,0 +1,53 @@
+.navbar {
+  border-inline-end: none;
+  background-color: var(--mantine-color-white);
+}
+
+.header {
+  background-color: var(--mantine-color-white);
+  border-bottom: 1px solid #e9eaeb;
+}
+
+.main {
+  background-color: var(--mantine-color-white);
+  min-height: 100dvh;
+}
+
+.main:global(.mantine-AppShell-main) {
+  padding-bottom: 3rem;
+}
+
+@mixin smaller-than $mantine-breakpoint-lg {
+  .main:global(.mantine-AppShell-main) {
+    padding-inline-start: calc(var(--app-shell-navbar-offset, 0rem) + 1rem);
+    padding-inline-end: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+@mixin smaller-than $mantine-breakpoint-sm {
+  .main:global(.mantine-AppShell-main) {
+    padding-inline-start: 0.75rem;
+    padding-inline-end: 0.75rem;
+    padding-top: calc(var(--app-shell-header-offset, 0rem) + 1rem);
+    padding-bottom: 0.75rem;
+  }
+
+  .burger {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+.comingSoon {
+  max-width: 420px;
+  padding-top: var(--mantine-spacing-lg);
+}
+
+@mixin smaller-than $mantine-breakpoint-sm {
+  .comingSoon {
+    width: 100%;
+    min-width: 0;
+  }
+}

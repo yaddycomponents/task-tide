@@ -1,0 +1,38 @@
+.page {
+  width: 100%;
+  max-width: 67.5rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.header {
+  min-width: 0;
+}
+
+.detailsCard {
+  width: 100%;
+  min-width: 0;
+  background: var(--tasktide-white);
+}
+
+.description {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+@mixin smaller-than $mantine-breakpoint-sm {
+  .header {
+    flex-direction: column;
+  }
+
+  .header > :global(.mantine-Group-root) {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .header :global(.mantine-Button-root) {
+    min-height: 2.75rem;
+    width: 100%;
+  }
+}
