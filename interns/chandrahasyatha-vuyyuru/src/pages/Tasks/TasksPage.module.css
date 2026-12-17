@@ -1,0 +1,208 @@
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-sm);
+}
+
+.pageTitle {
+  font-family: var(--mantine-font-family);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  color: var(--mantine-color-text);
+  margin: 0;
+}
+
+.pageHeader,
+.filterBar,
+.filterSummary,
+.paginationRow,
+.tableHeader,
+.taskLink,
+.rowAction {
+  font-family: var(--mantine-font-family);
+}
+
+.pageHeader :global(.mantine-Text-root) {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.filterBar :global(.mantine-Button-root),
+.trailingFilters :global(.mantine-Button-root),
+.filterBar :global(.mantine-Input-input) {
+  font-family: var(--mantine-font-family);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-sm);
+  padding-bottom: var(--mantine-spacing-sm);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.statusTabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.trailingFilters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mantine-spacing-sm);
+  margin-left: auto;
+}
+
+.trailingFilters input {
+  min-width: 11rem;
+}
+
+.filterSummary {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+  overflow-wrap: anywhere;
+  padding-block: 0 var(--mantine-spacing-sm);
+}
+
+.tableHeader {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.tableHeader th {
+  font-family: var(--mantine-font-family);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+  color: var(--mantine-color-dimmed);
+}
+
+.tasksTable tbody tr {
+  height: 3.5625rem;
+}
+
+.tasksTable tbody td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e9eaeb;
+  vertical-align: middle;
+}
+
+.tasksTable tbody td,
+.tasksTable tbody td :global(.mantine-Text-root) {
+  font-family: var(--mantine-font-family);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.tasksTable tbody td :global(.mantine-Badge-label) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.taskLink {
+  color: var(--mantine-color-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.taskLink:hover {
+  color: var(--mantine-color-tide-6);
+  text-decoration: underline;
+}
+
+.paginationRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-sm);
+  padding-top: var(--mantine-spacing-md);
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.paginationRow :global(.mantine-Text-root) {
+  font-family: var(--mantine-font-family);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.statusButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--mantine-radius-xl);
+  gap: 3px;
+  color: var(--mantine-color-dimmed);
+}
+
+.statusButton:hover {
+  opacity: 0.85;
+}
+
+.statusButton:focus-visible {
+  outline: 2px solid var(--mantine-color-tide-6);
+  outline-offset: 2px;
+}
+
+.statusButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.rowAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--mantine-color-tide-7);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rowAction:hover {
+  text-decoration: underline;
+}
+
+.actionsCell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 47.99em) {
+  .statusTabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .statusTabs button { flex: 1; }
+  .trailingFilters {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .trailingFilters input { flex: 1 1 100%; }
+}

@@ -1,0 +1,18 @@
+.main {
+  background-color: var(--mantine-color-body);
+  min-height: 100dvh;
+}
+
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: var(--mantine-spacing-md);
+}
+
+@media (max-width: 47.99em) {
+  .main {
+    padding-inline: var(--mantine-spacing-md);
+    padding-top: calc(56px + var(--mantine-spacing-md));
+  }
+}
