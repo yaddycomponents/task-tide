@@ -1,0 +1,204 @@
+.tasksCard {
+  overflow: hidden;
+}
+
+.headingRow {
+  min-height: 2rem;
+}
+
+.overdueBadge {
+  flex-shrink: 0;
+  color: var(--mantine-color-red-7);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: var(--mantine-font-weight-medium);
+}
+
+.toolbar {
+  padding: var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-body);
+}
+
+.toolbar > :global(.mantine-Group-root) {
+  width: 100%;
+}
+
+.urlPreview {
+  overflow: hidden;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-gray-0);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.urlPreview code {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusTabs {
+  flex-shrink: 0;
+}
+
+.filterControls {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.filterControls > :global(.mantine-TextInput-root) {
+  width: min(13rem, 100%);
+}
+
+.filterControls > :global(.mantine-Select-root) {
+  width: 8.5rem;
+}
+
+.filterControls > :global(.mantine-Select-root:last-child) {
+  width: 9.25rem;
+}
+
+.filterButton {
+  min-width: 6rem;
+  font-weight: var(--mantine-font-weight-normal);
+}
+
+.tableHead {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.tasksCard :global(th) {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: var(--mantine-font-weight-medium);
+}
+
+.tasksCard :global(td) {
+  font-size: var(--mantine-font-size-sm);
+}
+
+.actionsHeader {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  min-width: 5.25rem;
+  border-left: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-gray-0);
+}
+
+.actionsCell {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  min-width: 5.25rem;
+  border-left: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-body);
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  white-space: nowrap;
+}
+
+.actionLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: var(--mantine-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.editAction {
+  color: var(--mantine-color-tide-7);
+}
+
+.deleteAction {
+  color: var(--mantine-color-red-7);
+}
+
+.actionLink:hover {
+  text-decoration: underline;
+}
+
+.actionLink:focus-visible {
+  border-radius: var(--mantine-radius-sm);
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.taskTitleCell {
+  max-width: 22rem;
+}
+
+.taskLink {
+  color: var(--mantine-color-text);
+  font-weight: var(--mantine-font-weight-medium);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.taskLink:hover {
+  color: var(--mantine-color-tide-6);
+  text-decoration: underline;
+}
+
+.lockIcon {
+  color: var(--mantine-color-dimmed);
+  flex-shrink: 0;
+}
+
+.emptyState {
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-md);
+  text-align: center;
+}
+
+.loadMoreRow {
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.statusSelect {
+  min-width: 6rem;
+}
+
+@media (max-width: 62em) {
+  .toolbar > :global(.mantine-Group-root) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filterControls {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 36em) {
+  .headingRow {
+    gap: var(--mantine-spacing-xs);
+  }
+
+  .overdueBadge {
+    padding-inline: var(--mantine-spacing-xs);
+  }
+
+  .toolbar {
+    padding: var(--mantine-spacing-sm);
+  }
+
+  .filterControls > :global(.mantine-TextInput-root) {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .loadMoreRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
