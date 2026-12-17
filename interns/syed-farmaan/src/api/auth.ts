@@ -1,11 +1,10 @@
-const BASE_URL = 'https://gorest.co.in/public/v3';
+import { ApiError, apiFetch } from './client';
+import type { Page, Task } from './types';
 
 /**
  * Checks a GoREST token with one small authenticated request.
  * Resolves if GoREST accepted the token. Throws an Error with a message
  * the login page can show if it didn't.
- *
- * Temporary home: Step 3 moves this request onto the shared API client.
  */
 export async function verifyToken(token: string): Promise<void> {
   // Pasted tokens often carry stray spaces; a leading one would end up inside the header.
@@ -17,27 +16,20 @@ export async function verifyToken(token: string): Promise<void> {
     throw new Error('Please enter your GoREST token.');
   }
 
-  let response: Response;
   try {
-    response = await fetch(`${BASE_URL}/tasks?page[size]=1`, {
-      headers: { Authorization: `Bearer ${trimmed}` },
-    });
-  } catch {
-    // fetch only throws when there is no response at all: offline, DNS failure, blocked request.
-    throw new Error("Couldn't reach GoREST. Check your connection and try again.");
+    // `token: trimmed` makes the client send THIS token, not the (empty) stored one.
+    await apiFetch<Page<Task>>('/tasks', { token: trimmed, query: { 'page[size]': 1 } });
+  } catch (error) {
+    // `cause` keeps the original ApiError attached, so debugging still shows what GoREST said.
+    if (error instanceof ApiError && error.status === 401) {
+      throw new Error('GoREST did not accept that token. Check it and try again.', { cause: error });
+    }
+    if (error instanceof ApiError && error.status === 403) {
+      throw new Error("That token isn't allowed to read tasks. Check its permissions on GoREST.", {
+        cause: error,
+      });
+    }
+    // Network errors and anything else already carry a readable message.
+    throw error;
   }
-
-  if (response.ok) {
-    return;
-  }
-
-  if (response.status === 401) {
-    throw new Error('GoREST did not accept that token. Check it and try again.');
-  }
-
-  if (response.status === 403) {
-    throw new Error("That token isn't allowed to read tasks. Check its permissions on GoREST.");
-  }
-
-  throw new Error(`GoREST returned an error (${response.status}). Please try again in a moment.`);
 }
