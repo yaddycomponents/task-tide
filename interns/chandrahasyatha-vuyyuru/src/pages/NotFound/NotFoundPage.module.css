@@ -1,0 +1,10 @@
+.page {
+  position: relative;
+  background: var(--mantine-color-body);
+}
+
+.themeToggle {
+  position: absolute;
+  top: var(--mantine-spacing-md);
+  right: var(--mantine-spacing-md);
+}
