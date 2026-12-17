@@ -1,0 +1,54 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.brand {
+  min-height: 40px;
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-xs);
+}
+
+.brandMark {
+  display: block;
+  flex: 0 0 24px;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.sidebarSearch {
+  margin-top: var(--mantine-spacing-sm);
+}
+
+.sidebarSearch input {
+  min-height: 34px;
+  font-size: var(--mantine-font-size-xs);
+}
+
+.navList {
+  padding-top: var(--mantine-spacing-md);
+}
+
+.navList :global(.mantine-NavLink-root) {
+  min-height: 32px;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.navList :global(.mantine-NavLink-label) {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: var(--mantine-font-weight-medium);
+}
+
+.navList :global(.mantine-NavLink-section) {
+  color: var(--mantine-color-dimmed);
+}
+
+.accountBox {
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.logoutButton {
+  margin-left: auto;
+  color: var(--mantine-color-dimmed);
+}
