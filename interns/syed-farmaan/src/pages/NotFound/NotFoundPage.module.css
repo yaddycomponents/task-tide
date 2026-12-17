@@ -1,0 +1,7 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--mantine-spacing-lg);
+  text-align: center;
+}
