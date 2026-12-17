@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { AppLayout } from './components/AppLayout/AppLayout';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute';
+import { GuestRoute } from './components/GuestRoute/GuestRoute';
+import { HOME_PATH } from './routes';
 import { BoardPage } from './pages/Board/BoardPage';
 import { DashboardPage } from './pages/Dashboard/DashboardPage';
 import { TasksPage } from './pages/Tasks/TasksPage';
@@ -11,8 +13,10 @@ import { NotFoundPage } from './pages/NotFound/NotFoundPage';
 export default function App() {
   return (
     <Routes>
-      {/* Outside the layout: no sidebar. */}
-      <Route path="/login" element={<LoginPage />} />
+      {/* Guest-only: with a token, GuestRoute sends you into the app. No sidebar. */}
+      <Route element={<GuestRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+      </Route>
 
       {/* Guard: no token → /login. Everything inside needs a token. */}
       <Route element={<ProtectedRoute />}>
@@ -25,8 +29,8 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* The bare root sends you to the board. */}
-      <Route path="/" element={<Navigate to="/board" replace />} />
+      {/* The bare root sends you to the home page. */}
+      <Route path="/" element={<Navigate to={HOME_PATH} replace />} />
 
       {/* Anything that matched nothing above. */}
       <Route path="*" element={<NotFoundPage />} />

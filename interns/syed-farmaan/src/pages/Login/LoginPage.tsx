@@ -1,35 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { Anchor, Button, Paper, PasswordInput, Text, Title } from '@mantine/core';
-import { useLocation, useNavigate } from 'react-router';
 import { verifyToken } from '../../api/auth';
 import { useAuthStore } from '../../store/authStore';
+import { Logo } from '../../components/Logo/Logo';
 import classes from './LoginPage.module.css';
-
-const DEFAULT_REDIRECT = '/board';
-
-// The shape ProtectedRoute puts in location.state when it redirects here.
-type RedirectState = { from: { pathname: string; search: string } };
-
-// location.state can hold anything, so check its shape before trusting it.
-function isRedirectState(state: unknown): state is RedirectState {
-  if (typeof state !== 'object' || state === null || !('from' in state)) {
-    return false;
-  }
-  const { from } = state;
-  return (
-    typeof from === 'object' &&
-    from !== null &&
-    'pathname' in from &&
-    typeof from.pathname === 'string' &&
-    'search' in from &&
-    typeof from.search === 'string'
-  );
-}
 
 export function LoginPage() {
   const login = useAuthStore((state) => state.login);
-  const navigate = useNavigate();
-  const location = useLocation();
 
   const [token, setToken] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -48,11 +25,8 @@ export function LoginPage() {
     setIsSubmitting(true);
     try {
       await verifyToken(trimmed);
+      // Saving the token is all we do: GuestRoute sees it and redirects.
       login(trimmed);
-      const redirectTo = isRedirectState(location.state)
-        ? location.state.from.pathname + location.state.from.search
-        : DEFAULT_REDIRECT;
-      navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -63,14 +37,7 @@ export function LoginPage() {
   return (
     <main className={classes.page}>
       <Paper withBorder radius="lg" p="xl" className={classes.card}>
-        <div className={classes.brand}>
-          <span className={classes.logoMark} aria-hidden="true">
-            T
-          </span>
-          <Text component="span" fw={700} size="lg">
-            TaskTide
-          </Text>
-        </div>
+        <Logo />
 
         <div>
           <Title order={1} size="h3">
