@@ -1,0 +1,48 @@
+.navbar {
+  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-7));
+  border-right: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
+}
+
+.main {
+  background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8));
+  min-height: 100dvh;
+}
+
+.brandMark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-tide-6);
+  color: var(--mantine-color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brandText {
+  font-weight: 700;
+  font-size: var(--mantine-font-size-md);
+  letter-spacing: -0.01em;
+}
+
+.navLink {
+  border-radius: var(--mantine-radius-md);
+  font-weight: 500;
+}
+
+.navLink[data-active='true'] {
+  background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-6));
+  color: light-dark(var(--mantine-color-dark-9), var(--mantine-color-white));
+  font-weight: 600;
+}
+
+.accountBox {
+  border-top: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
+  padding-top: var(--mantine-spacing-sm);
+}
+
+.accountAvatar {
+  background-color: light-dark(var(--mantine-color-tide-1), var(--mantine-color-tide-9));
+  color: light-dark(var(--mantine-color-tide-8), var(--mantine-color-tide-1));
+}
