@@ -20,6 +20,7 @@
 | Trap | File | Planted | Found | Intern's explanation |
 | --- | --- | --- | --- | --- |
 | T1 | src/components/ProtectedRoute/ProtectedRoute.tsx | Session 1 | Yes, session 2 | "ProtectedRoute uses useEffect and returns Outlet immediately. Since useEffect runs after rendering, could the protected page briefly appear before the redirect?" |
+| T2 | src/hooks/useDebounce.ts | Session 2 | Not yet | |
 
 ### Sessions
 
@@ -114,3 +115,46 @@
 - **What I did:** checked `git status` (only files in `interns/syed-farmaan/`, `node_modules` and `dist` ignored), scanned for a committed token (none), added `.claude/` to `.gitignore`, committed on branch `SyedFarmaan`
 - **Evidence:** HTML: asked why the input needs a `label` when it has a placeholder; answered "A real label identifies the purpose of the input field and provides an accessible name for screen readers. A placeholder is only a temporary hint that disappears when the user starts typing" (correct)
 - **Still open:** the five login tests from increment 2 haven't been reported yet; the `@tabler/icons-react` decision; "which folder does a shared StatusBadge go in?"
+- **Note:** the intern rejected my commit command ("ill commit myself just give me commands"); I gave the commit and push commands instead. Files were staged, not committed by me. Intern will open the PR later.
+
+**7. Login tests and GuestRoute**
+- **Intern asked:** reported the five login tests with a DevTools screenshot, then "even find out why is it going back to the login page when I press back after logging in. Like, what is the error?"; after my question, "please help me out and implement it."
+- **Test results (intern's report):** logged out `/tasks` → login page (pass); empty / spaces → error under the field, no request in Network (pass; the one 401 row in the screenshot was from the `abc123` test); `abc123` → 401 and error shown (pass); real token with a leading space → landed on `/tasks` (pass); Back after login → login form shown (gap)
+- **What I did:** explained that `replace` worked and Back reached an older `/login` history entry, and that the real gap is that logged-in users can still see `/login`. Asked for a plan. Then added `src/routes.ts` (`HOME_PATH`), `src/components/GuestRoute/GuestRoute.tsx` (mirror of ProtectedRoute: with a token, `<Navigate replace>` to `location.state.from` or `HOME_PATH`), wrapped `/login` in it in `App.tsx`, removed the redirect from `LoginPage` (it only calls `login()`, to avoid two competing redirects), and used `HOME_PATH` in `App.tsx` and `NotFoundPage`. Build and lint pass; not yet tested in the browser
+- **Concepts:** guest-only routes, race conditions between two redirects, single source of truth for a constant
+- **Intern's plan:** "we need a separate route while we check the whether the token is there or not … if the token is there, it should get rerouted to the default route, which is board … We can define in our code base. Like in our routes"
+- **Intern's decision:** accepted
+- **Intern explained back:** n/a yet
+- **Evidence:** routing plan: a separate route that checks the token and redirects logged-in users to a default route defined once (correct; it matches the design used). Ran all five tests and reported each result, including the failing one
+- **Trap planted:** none
+
+**8. Step 2, increment 3: logout and sidebar update**
+- **Intern asked:** "We keep in both places, the it will get redirected like twice, so it will cause an error. And yeah, we'll go to the next increment and complete this step fast."
+- **What I did:** added `src/components/Logo/` (shared by Sidebar and LoginPage; removed the duplicated CSS). `Sidebar.tsx`: Log out button calls the store's `logout()` then `queryClient.clear()` (ProtectedRoute does the redirect); account box now "GoREST token / Signed in"; nav order Dashboard, Board, Tasks, People; grey active style from the Figma in `Sidebar.module.css`. No icons (package not approved yet), no search box (waits for Step 4). Build and lint pass; not yet tested in the browser
+- **Concepts:** clearing the TanStack Query cache on logout, reusable components
+- **Intern's decision:** asked to move fast; GuestRoute tests deferred to run together with the logout tests
+- **Intern explained back:** partly. Asked why the redirect moved out of LoginPage; answered "it will get redirected like twice, so it will cause an error". Got that two redirects happen; it wouldn't be an error but a race where the last redirect wins (for example landing on `/board` instead of the remembered page)
+- **Evidence:** see the explain-back above (partly correct)
+- **Trap planted:** none
+
+**9. DevTools help for the logout tests (no code changed)**
+- **Intern asked:** "I did all the tests. Everything is working, but the second and third, as I am kind of unfamiliar with the dev tools, I'm not able to figure it out. Could you help me with it?"
+- **What I did:** step-by-step guide to Application → Session Storage and the TanStack Query devtools button; warned not to screenshot or share the token value
+- **Intern's report:** the other tests (GuestRoute and logout) pass; the two DevTools checks were not reported back
+
+**10. Switch to implementation-first mode; Steps 3 and 4**
+- **Intern asked:** (pasted, long) "IMPORTANT: CHANGE OF PRIORITY — DEADLINE AND PR FIRST. … I need to raise my draft PR before approximately 4:40 AM. My review is later today, before 5 PM. … I need to temporarily switch to IMPLEMENTATION-FIRST MODE. … You can make the remaining necessary implementation changes without waiting for me to understand every line before proceeding. … STEP 3 — API LAYER AND TYPES … STEP 4 — TASKS LIST … Do NOT implement Load More/infinite scrolling today … maintain a separate, detailed revision document in the project, preferably `REVISION_GUIDE.md` … Open a DRAFT PR …", followed by "I'll raise the PR manually. Like just give me commands after the completion of implementation"
+- **Intern's plan:** none given for Steps 3 and 4 (implementation-first by the intern's choice). The intern listed requirements: query keys with filters, filters in the URL, derived overdue count, stable ids as keys, no Load more today
+- **What I did (written by Jarvis without the intern's plan or explain-back, at the intern's request):**
+  - Checked GoREST v3 with `curl` and the OpenAPI spec: task fields, `search`, `filter[status]`, `include=user`, `page[count]`, encoded brackets, Problem Details errors
+  - Step 3: `src/api/types.ts` (`Task`, `User`, `Page<T>`, `PageMeta`, `ProblemDetails`), `src/api/client.ts` (`apiFetch<T>` with the Bearer token from the store, `ApiError`, network and HTTP error handling), `src/api/auth.ts` now uses `apiFetch` with a token override, `src/api/queryClient.ts` (logout and cache clear on any 401, no retries on 4xx, 30 s `staleTime`), `main.tsx` uses it
+  - Step 4: `src/api/tasks.ts` (`taskKeys`, `getTasks`, `useTasks` with `keepPreviousData`), `src/hooks/useTaskFilters.ts` (status and `q` in the URL), `src/hooks/useDebounce.ts`, `src/utils/tasks.ts` (`isOverdue`, `formatDue`, `initials`), `src/components/TaskBadges/`, `src/pages/Tasks/TasksPage.tsx` and its CSS Module (status tabs, search, URL row, table, loading/error/empty states, "Showing X of Y", derived overdue count)
+  - Lint failure fixed: `preserve-caught-error` in `auth.ts`; now passes `{ cause: error }`
+  - Wrote `REVISION_GUIDE.md`
+- **Concepts:** fetch wrapper, typed generics, custom error classes, query keys, `keepPreviousData`, URL search params as state, debouncing, derived data
+- **Not done (out of the intern's scope for today):** Load more, priority and assignee filters, New task / edit / delete, Board, Dashboard, People, icons (`@tabler/icons-react` decision still open)
+- **Tests performed by me:** `npm run build` and `npm run lint` pass; live `curl` requests for the query parameters used. Not performed: any browser test of Steps 3 and 4
+- **Intern's decision:** chose implementation-first mode
+- **Intern explained back:** no (deferred; the intern plans to study the code with `REVISION_GUIDE.md`)
+- **Evidence:** none collected for Steps 3 and 4 (no questions asked, at the intern's request)
+- **Trap planted:** T2 in `src/hooks/useDebounce.ts`
